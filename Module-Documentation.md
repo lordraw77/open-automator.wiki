@@ -1,4 +1,4 @@
-# Open-Automator - Module Documentation
+# Module Documentation
 
 Automatic documentation of available modules and functions.
 
