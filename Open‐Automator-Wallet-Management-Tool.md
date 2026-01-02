@@ -31,7 +31,7 @@ A secure credential management tool for Open-Automator that supports both encryp
 
 Pull the latest image from Docker Hub:
 ```bash
-docker pull <username>/open-automator-wallet:latest
+docker pull lordraw/open-automator-wallet:latest
 ```
 
 Or build locally:
