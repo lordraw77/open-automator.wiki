@@ -1,5 +1,5 @@
 
-# Open-Automator Wallet Management Tool
+# Open Automator - Wallet Management Tool
 
 A secure credential management tool for Open-Automator that supports both encrypted and plain-text wallets for storing secrets and credentials .
 
