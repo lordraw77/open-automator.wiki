@@ -1,45 +1,44 @@
-
 # Open Automator - Project Overview
 
 ## Introduction
 
-**Open Automator** is a powerful workflow automation system designed to orchestrate complex task sequences with secure secret management and multiple execution interfaces [file:12][file:4][file:6]. The project enables users to define workflows in YAML format and execute them through CLI, REST API, or web interfaces [file:9][file:4].
+**Open Automator** is a powerful workflow automation system designed to orchestrate complex task sequences with secure secret management and multiple execution interfaces The project enables users to define workflows in YAML format and execute them through CLI, REST API, or web interfaces.
 
 ## Core Features
 
 ### Workflow Engine
-- **YAML-based workflow definition**: Define complex automation workflows using simple YAML syntax [file:12]
-- **Task sequencing with branching**: Support for conditional execution paths (`on_success`, `on_failure`) [file:12]
-- **Data propagation**: Automatic passing of outputs between sequential tasks [file:12]
-- **Workflow context**: Shared state management across all tasks in a workflow [file:12]
-- **Task status tracking**: Monitor execution status (pending, running, success, failed, skipped) [file:12]
+- **YAML-based workflow definition**: Define complex automation workflows using simple YAML syntax 
+- **Task sequencing with branching**: Support for conditional execution paths (`on_success`, `on_failure`) 
+- **Data propagation**: Automatic passing of outputs between sequential tasks 
+- **Workflow context**: Shared state management across all tasks in a workflow 
+- **Task status tracking**: Monitor execution status (pending, running, success, failed, skipped) 
 
 ### Security & Secret Management
-- **Encrypted wallet support**: AES-256-GCM encryption for sensitive credentials [file:1]
-- **Plain wallet support**: JSON-based wallet for non-sensitive environments [file:1]
-- **Placeholder resolution**: Automatic injection of secrets into workflow parameters using `${WALLET:key}`, `${ENV:var}`, and `${VAULT:key}` syntax [file:10]
-- **Master password protection**: Secure access to encrypted wallets [file:1]
+- **Encrypted wallet support**: AES-256-GCM encryption for sensitive credentials 
+- **Plain wallet support**: JSON-based wallet for non-sensitive environments 
+- **Placeholder resolution**: Automatic injection of secrets into workflow parameters using `${WALLET:key}`, `${ENV:var}`, and `${VAULT:key}` syntax 
+- **Master password protection**: Secure access to encrypted wallets 
 
 ### Multiple Interfaces
 
 #### Command Line Interface (CLI)
-- Direct workflow execution from terminal [file:12]
-- Dry-run mode for workflow validation [file:12]
-- Comprehensive logging and debugging options [file:12]
+- Direct workflow execution from terminal 
+- Dry-run mode for workflow validation 
+- Comprehensive logging and debugging options 
 
 #### REST API Server (FastAPI/Flask)
-- **FastAPI-based Web UI**: Modern async API with OpenAPI documentation [file:6]
-- **Flask-based API Server**: Lightweight REST API for workflow execution [file:4]
-- HTTP endpoints for workflow execution, listing, and monitoring [file:4][file:6]
-- WebSocket support for real-time execution updates [file:6]
-- Health check and metrics endpoints [file:4][file:6]
+- **FastAPI-based Web UI**: Modern async API with OpenAPI documentation 
+- **Flask-based API Server**: Lightweight REST API for workflow execution 
+- HTTP endpoints for workflow execution, listing, and monitoring 
+- WebSocket support for real-time execution updates 
+- Health check and metrics endpoints 
 
 #### Web Dashboard (Streamlit)
-- Interactive web interface for workflow management [file:9]
-- Visual workflow graph representation using Mermaid diagrams [file:9]
-- Real-time execution monitoring with status updates [file:9]
-- Integrated wallet management UI [file:9]
-- Auto-execution via query parameters [file:9]
+- Interactive web interface for workflow management 
+- Visual workflow graph representation using Mermaid diagrams 
+- Real-time execution monitoring with status updates 
+- Integrated wallet management UI 
+- Auto-execution via query parameters 
 
 ## Architecture
 
@@ -61,14 +60,14 @@ open-automator/
 
 ### Docker Support
 
-The project includes Docker configurations for containerized deployment [file:13][file:14][file:17][file:18]:
+The project includes Docker configurations for containerized deployment :
 
-- **Dockerfile.fastapi**: FastAPI web UI container [file:13]
-- **Dockerfile.wallet**: Wallet management container [file:14]
-- **Dockerfile.streamlit**: Streamlit dashboard container [file:17]
-- **Dockerfile.shell**: CLI execution container [file:18]
+- **Dockerfile.fastapi**: FastAPI web UI container 
+- **Dockerfile.wallet**: Wallet management container 
+- **Dockerfile.streamlit**: Streamlit dashboard container 
+- **Dockerfile.shell**: CLI execution container 
 
-Build scripts are provided for each component [file:2][file:3][file:15][file:16].
+Build scripts are provided for each component .
 
 ## Workflow Definition
 
@@ -87,39 +86,39 @@ Workflows are defined in YAML format with the following structure:
 ```
 
 ### Task Execution Flow
-1. Workflow engine identifies entry point (first unreferenced task) [file:12]
-2. Tasks execute sequentially with conditional branching [file:12]
-3. Output from previous task is automatically injected into next task [file:12]
-4. Workflow context maintains state and results across all tasks [file:12]
-5. Execution continues until reaching 'end' marker or terminal task [file:12]
+1. Workflow engine identifies entry point (first unreferenced task) 
+2. Tasks execute sequentially with conditional branching 
+3. Output from previous task is automatically injected into next task 
+4. Workflow context maintains state and results across all tasks 
+5. Execution continues until reaching 'end' marker or terminal task 
 
 ## Technology Stack
 
-- **Language**: Python 3.12+ [file:13][file:17][file:18]
-- **Web Frameworks**: FastAPI, Flask, Streamlit [file:4][file:6][file:9]
-- **Data Format**: YAML for workflows, JSON for wallets [file:12][file:1]
-- **Encryption**: Cryptography library (AES-256-GCM) [file:1]
-- **Logging**: Structured logging with file and console outputs [file:21]
-- **Testing**: pytest framework [file:8][file:20]
-- **Containerization**: Docker [file:13][file:14][file:17][file:18]
+- **Language**: Python 3.12+ 
+- **Web Frameworks**: FastAPI, Flask, Streamlit 
+- **Data Format**: YAML for workflows, JSON for wallets 
+- **Encryption**: Cryptography library (AES-256-GCM) 
+- **Logging**: Structured logging with file and console outputs 
+- **Testing**: pytest framework 
+- **Containerization**: Docker 
 
 ## Key Capabilities
 
 ### Data Propagation
-- Automatic output passing between tasks [file:12]
-- Access to previous task output via `workflow_context` [file:12]
-- Global variables shared across workflow execution [file:12]
+- Automatic output passing between tasks 
+- Access to previous task output via `workflow_context` 
+- Global variables shared across workflow execution 
 
 ### Logging & Monitoring
-- Multi-level logging (DEBUG, INFO, WARNING, ERROR, CRITICAL) [file:21]
-- Separate log files for different components [file:21]
-- Real-time log streaming via WebSocket [file:6]
-- Execution time tracking for each task [file:12]
+- Multi-level logging (DEBUG, INFO, WARNING, ERROR, CRITICAL) 
+- Separate log files for different components 
+- Real-time log streaming via WebSocket 
+- Execution time tracking for each task 
 
 ### Extensibility
-- Custom module support via `modules/` directory [file:12]
-- Plugin architecture for task implementations [file:12]
-- Common utilities library for task development [file:10]
+- Custom module support via `modules/` directory 
+- Plugin architecture for task implementations 
+- Common utilities library for task development 
 
 ## Configuration
 
@@ -156,11 +155,11 @@ Workflows are defined in YAML format with the following structure:
 ## Project Status
 
 The project is actively maintained and includes:
-- Comprehensive logging and debugging capabilities [file:21]
-- Automated testing framework [file:8][file:20]
-- Docker containerization for easy deployment [file:2][file:3][file:13][file:14][file:15][file:16][file:17][file:18]
-- Multiple interface options for different use cases [file:4][file:6][file:9]
-- README generation tool [file:5]
+- Comprehensive logging and debugging capabilities 
+- Automated testing framework 
+- Docker containerization for easy deployment 
+- Multiple interface options for different use cases 
+- README generation tool 
 
 ## Getting Started
 
@@ -169,7 +168,7 @@ The project is actively maintained and includes:
 3. **Define workflow**: Write YAML workflow definition
 4. **Execute**: Run via CLI, API, or web interface
 
-For detailed documentation on modules and task development, refer to the integrated module documentation system [file:6][file:9].
+For detailed documentation on modules and task development, refer to the integrated module documentation system .
 
 ---
 
