@@ -1,4 +1,4 @@
-# Open Automator - Project Overview
+# Project Overview
 
 ## Introduction
 
