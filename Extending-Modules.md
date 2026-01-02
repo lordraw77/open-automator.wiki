@@ -249,7 +249,7 @@ tasks:
     varvalue:
       name: "test"
       value: 123
-    onsuccess: update_resource
+    on_success: update_resource
 
   - name: update_resource
     module: oa-network
@@ -260,12 +260,12 @@ tasks:
     headers:
       Authorization: "Bearer WALLET{api_token}"
     # 'data' is automatically taken from the previous task input
-    onsuccess: check_result
+    on_success: check_result
 
   - name: check_result
     module: oa-utility
     function: printvar
-    onsuccess: END
+    on_success: END
 ```
 
 ### Example 2: New Docker module
@@ -291,14 +291,14 @@ tasks:
       NGINX_HOST: "localhost"
       NGINX_PORT: "80"
     detach: true
-    onsuccess: wait
-    onfailure: error
+    on_success: wait
+    on_failure: error
 
   - name: wait
     module: oa-utility
     function: sleep
     seconds: 5
-    onsuccess: get_logs
+    on_success: get_logs
 
   - name: get_logs
     module: oa-docker
@@ -306,19 +306,19 @@ tasks:
     # 'container' is automatically taken from 'start_nginx'
     tail: 100
     timestamps: true
-    onsuccess: stop_container
+    on_success: stop_container
 
   - name: stop_container
     module: oa-docker
     function: container_stop
     # 'container' is automatically propagated
     timeout: 10
-    onsuccess: END
+    on_success: END
 
   - name: error
     module: oa-utility
     function: printvar
-    onsuccess: END
+    on_success: END
 ```
 
 ### Example 3: Extending oa-utility with a new function
@@ -425,7 +425,7 @@ tasks:
     host: "api.example.com"
     port: 443
     get: "/api/users/1"
-    onsuccess: validate_response
+    on_success: validate_response
 
   - name: validate_response
     module: oa-utility
@@ -443,14 +443,14 @@ tasks:
           type: "string"
           format: "email"
     strict: true
-    onsuccess: save_result
-    onfailure: handle_error
+    on_success: save_result
+    on_failure: handle_error
 
   - name: save_result
     module: oa-io
     function: writefile
     filename: "/tmp/validated_user.json"
-    onsuccess: END
+    on_success: END
 
   - name: handle_error
     module: oa-notify
@@ -458,7 +458,7 @@ tasks:
     tokenid: "WALLET{telegram_bot_token}"
     chatid: ["WALLET{telegram_chat_id}"]
     message: "⚠️ JSON validation failed!"
-    onsuccess: END
+    on_success: END
 ```
 
 ***
